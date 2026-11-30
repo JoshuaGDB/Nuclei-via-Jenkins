@@ -5,7 +5,7 @@ Template-based vulnerability scanning of a web target using [Nuclei](https://git
 ## Contents
 
 - `Jenkinsfile` - Jenkins pipeline that runs Nuclei in a Docker container.
-- `nuclei-report.jsonl` - scan results in JSON Lines format (one finding per line), archived as a build artifact.
+- `nuclei-report.jsonl` - generated on each run (one finding per line in JSON Lines format), not stored in the repository.
 
 ## Scan configuration
 
