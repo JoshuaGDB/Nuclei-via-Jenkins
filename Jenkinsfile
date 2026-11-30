@@ -27,13 +27,15 @@ pipeline {
 
                 script {
                     // nuclei возвращает 0 даже при находках, поэтому проверяем сам отчет
-                    sh """
-                        nuclei -u "${params.TARGET}" \
+                    // TARGET передается как переменная окружения и берется в кавычки в shell,
+                    // поэтому Groovy не подставляет его в команду и shell не выполняет содержимое.
+                    sh '''
+                        nuclei -u "$TARGET" \
                           -severity low,medium,high,critical \
                           -rate-limit 50 \
                           -nc \
                           -jsonl -o "$REPORT"
-                    """
+                    '''
 
                     // Код 0 = отчет непустой (есть находки)
                     int hasFindings = sh(returnStatus: true, script: '[ -s "$REPORT" ]')
