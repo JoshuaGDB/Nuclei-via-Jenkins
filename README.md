@@ -39,7 +39,6 @@ The `Jenkinsfile`:
 - Runs the scan in the `projectdiscovery/nuclei` image.
 - Accepts the target URL as a build parameter.
 - Marks the build as **UNSTABLE** if the report contains findings.
-- Archives `nuclei-report.jsonl` as a build artifact.
 
 ## Requirements
 
